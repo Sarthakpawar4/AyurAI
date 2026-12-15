@@ -20,7 +20,7 @@ export default async (req) => {
       );
     }
 
-    // Automatic support for Groq keys (gsk_...) as a zero-cost fallback
+    // Optional Groq fallback if using a gsk_... key
     if (apiKey.startsWith("gsk_")) {
       const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
@@ -50,32 +50,49 @@ export default async (req) => {
       });
     }
 
-    // Standard Google Gemini API (supports both AIza... and AQ... keys via header)
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }]
-        })
-      }
-    );
+    // Automatic fallback chain across Gemini models to bypass temporary 503 traffic spikes
+    const models = [
+      "gemini-3.5-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash-lite"
+    ];
 
-    const data = await response.json();
-    if (!response.ok) {
-      return new Response(
-        JSON.stringify({ error: data.error?.message || "Gemini API error" }),
-        { status: response.status, headers: { "Content-Type": "application/json" } }
+    let lastError = "Gemini API error";
+
+    for (const model of models) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        }
       );
+
+      const data = await response.json();
+      if (response.ok) {
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+        return new Response(JSON.stringify({ reply }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+
+      lastError = data.error?.message || `Error on ${model}`;
+      // If it's a temporary overload (503) or rate limit (429), immediately try the next model
+      if (response.status === 503 || response.status === 429) {
+        continue;
+      }
+      break;
     }
 
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
-    return new Response(JSON.stringify({ reply }), {
-      status: 200,
+    return new Response(JSON.stringify({ error: lastError }), {
+      status: 502,
       headers: { "Content-Type": "application/json" }
     });
   } catch (err) {
