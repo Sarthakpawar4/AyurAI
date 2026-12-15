@@ -2,40 +2,177 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1b4332">
-<title>AyurAI — CDSS</title>
+<title>AyurAI — Clinical Decision Support</title>
 <link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#f3f6f4;color:#1f2937;padding-bottom:60px}
-header{background:#1b4332;color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:1.1rem}header p{font-size:.75rem;opacity:.85}
-.btn-sm{background:rgba(255,255,255,.2);color:#fff;border:none;padding:7px 11px;border-radius:7px;font-size:.8rem;cursor:pointer}
-.wrap{max-width:680px;margin:14px auto;padding:0 12px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#dfe7e1;padding:4px;border-radius:10px;margin-bottom:14px}
-.tab{border:none;background:transparent;padding:9px 4px;border-radius:8px;font-weight:600;font-size:.8rem;color:#1b4332;cursor:pointer}
-.tab.active{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.sec{display:none}.sec.active{display:block}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid #e5e7eb}
-.card h2{font-size:1rem;color:#1b4332;margin-bottom:10px}
-label{display:block;font-size:.8rem;font-weight:600;margin:10px 0 4px;color:#374151}
-input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem;background:#fafafa}
-textarea{min-height:70px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{width:100%;padding:12px;border:none;border-radius:9px;font-size:.92rem;font-weight:600;margin-top:14px;background:#1b4332;color:#fff;cursor:pointer}
-.btn-alt{background:#e8f2ec;color:#1b4332;border:1px solid #c3d9cb}
-.report{background:#f9fbf9;border-left:4px solid #1b4332;padding:12px;border-radius:6px;margin-top:12px;font-size:.88rem;line-height:1.55}
-.warn{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:9px;border-radius:8px;font-size:.78rem;margin-top:12px}
-.case{border:1px solid #e5e7eb;border-radius:9px;padding:11px;margin-bottom:9px;background:#fafafa}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:14px;z-index:99}
-.modal.open{display:flex}
-.mbox{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:400px}
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --bg: #f3f6f4;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --danger: #b91c1c;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 15px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 { font-size: 1.12rem; font-weight: 700; }
+  header p { font-size: 0.74rem; opacity: 0.88; margin-top: 2px; }
+  .btn-sm {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: none;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .wrap { max-width: 680px; margin: 14px auto; padding: 0 12px; }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #dfe7e1;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    padding: 9px 4px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--primary);
+    cursor: pointer;
+  }
+  .tab.active { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+  .sec { display: none; }
+  .sec.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card h2 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; }
+
+  label { display: block; font-size: 0.8rem; font-weight: 600; margin: 10px 0 4px; color: #374151; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fafafa;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+  textarea { min-height: 72px; resize: vertical; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-top: 14px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+  }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-alt { background: #e8f2ec; color: var(--primary); border: 1px solid #c3d9cb; }
+
+  .dosha-bars { margin-top: 12px; }
+  .bar-row { margin-bottom: 8px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 3px; }
+  .bar-track { height: 9px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.35s ease; }
+  .vata-fill { background: #3b82f6; }
+  .pitta-fill { background: #ef4444; }
+  .kapha-fill { background: #10b981; }
+
+  .report {
+    background: #f9fbf9;
+    border-left: 4px solid var(--primary);
+    padding: 13px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+  .warn {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: var(--danger);
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    margin-top: 12px;
+  }
+  .case {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px;
+    margin-bottom: 9px;
+    background: #fafafa;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: #d8f3dc;
+    color: var(--primary);
+  }
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 99;
+  }
+  .modal.open { display: flex; }
+  .mbox { background: #fff; border-radius: 12px; padding: 18px; width: 100%; max-width: 400px; }
 </style>
 </head>
 <body>
+
 <header>
-  <div><h1>🌿 AyurAI — CDSS</h1><p>Digital Ayurveda & Clinical Decision Support</p></div>
+  <div>
+    <h1>🌿 AyurAI — CDSS</h1>
+    <p>Digital Ayurveda & Clinical Decision Support</p>
+  </div>
   <button class="btn-sm" onclick="openCfg()">⚙️ Settings</button>
 </header>
 
@@ -46,54 +183,141 @@ textarea{min-height:70px}
     <button class="tab" onclick="go('admin',this)">🔒 Admin</button>
   </div>
 
+  <!-- TAB 1: AI CLINICAL DECISION SUPPORT -->
   <div id="s-cdss" class="sec active">
     <div class="card">
       <h2>📋 Rogi Pariksha (Patient Intake)</h2>
       <div class="row">
-        <div><label>Patient Name *</label><input id="pName" placeholder="Sarthak Pawar"></div>
-        <div><label>Age & Gender *</label><input id="pAge" placeholder="25 / Male"></div>
+        <div><label>Patient Name *</label><input id="pName" placeholder="Ramesh Sharma"></div>
+        <div><label>Age & Gender *</label><input id="pAge" placeholder="42 / Male"></div>
       </div>
       <div class="row">
-        <div><label>Prakriti</label><input id="pPrak" placeholder="Vata-Pitta"></div>
-        <div><label>Vikriti</label><select id="pVik"><option>Vata Vriddhi</option><option>Pitta Vriddhi</option><option>Kapha Vriddhi</option><option>Vata-Pitta</option><option>Pitta-Kapha</option><option>Vata-Kapha</option></select></div>
+        <div><label>Prakriti (Constitution)</label><input id="pPrak" placeholder="Vata-Pitta"></div>
+        <div>
+          <label>Vikriti (Current Dosha)</label>
+          <select id="pVik">
+            <option>Vata Vriddhi</option>
+            <option>Pitta Vriddhi</option>
+            <option>Kapha Vriddhi</option>
+            <option>Vata-Pitta</option>
+            <option>Pitta-Kapha</option>
+            <option>Vata-Kapha</option>
+            <option>Sannipataja</option>
+          </select>
+        </div>
       </div>
       <div class="row">
-        <div><label>Agni</label><select id="pAgni"><option>Mandagni</option><option>Tikshnagni</option><option>Vishamagni</option><option>Samagni</option></select></div>
-        <div><label>Ama Status</label><select id="pAma"><option>Sama (Ama Present)</option><option>Nirama (No Ama)</option></select></div>
+        <div>
+          <label>Agni (Digestive Fire)</label>
+          <select id="pAgni">
+            <option>Mandagni (Sluggish)</option>
+            <option>Tikshnagni (Sharp)</option>
+            <option>Vishamagni (Irregular)</option>
+            <option>Samagni (Balanced)</option>
+          </select>
+        </div>
+        <div>
+          <label>Ama Lakshana (Toxins)</label>
+          <select id="pAma">
+            <option>Sama (Ama Present)</option>
+            <option>Nirama (No Ama)</option>
+          </select>
+        </div>
       </div>
-      <label>Chief Complaints (Lakshana) *</label>
-      <textarea id="pComp" placeholder="Burning epigastric pain, sour belching..."></textarea>
-      <label>Modern Medications (Herb-Drug Check)</label>
-      <input id="pMeds" placeholder="Pan D, Metformin, or None">
-      <label>Assessed By (BAMS Scholar)</label>
-      <input id="pStu" placeholder="Shruti">
+
+      <label>Chief Complaints & Duration (Lakshana) *</label>
+      <textarea id="pComp" placeholder="e.g., Burning epigastric pain (Amlapitta) for 2 weeks, sour belching, bloating after meals..."></textarea>
+
+      <label>Modern Medications (For Herb-Drug Safety Check)</label>
+      <input id="pMeds" placeholder="e.g., Pantoprazole 40mg, Metformin 500mg, or None">
+
+      <label>Assessed By (BAMS Scholar / Clinician)</label>
+      <input id="pStu" placeholder="e.g., Shruti (Final Year BAMS)">
+
       <button class="btn" id="genBtn" onclick="runAI()">✨ Generate AI Ayurvedic CDSS Report</button>
-      <div id="loader" style="display:none;text-align:center;padding:12px;color:#1b4332;font-weight:600">🌿 Generating Clinical Report...</div>
+
+      <div id="loader" style="display:none;text-align:center;padding:12px;color:#1b4332;font-weight:600">
+        🌿 Analyzing Nidana, Samprapti, Chikitsa & Herb-Drug Safety...
+      </div>
+
       <div id="resArea" style="display:none">
         <div id="out" class="report"></div>
         <button class="btn btn-alt" id="saveBtn" onclick="saveCase()">☁️ Submit Case to Admin Cloud</button>
-        <div id="saveMsg" style="font-size:.82rem;text-align:center;margin-top:6px;font-weight:600"></div>
+        <div id="saveMsg" style="font-size:0.82rem;text-align:center;margin-top:6px;font-weight:600"></div>
       </div>
-      <div class="warn"><strong>Disclaimer:</strong> For BAMS educational & clinical decision support only. Refer emergency cases immediately.</div>
+
+      <div class="warn">
+        <strong>Clinical Disclaimer:</strong> For BAMS educational & clinical decision support only. Emergency red flags require immediate modern hospital referral.
+      </div>
     </div>
   </div>
 
+  <!-- TAB 2: PRAKRITI CALCULATOR -->
   <div id="s-prakriti" class="sec">
     <div class="card">
-      <h2>⚖️ Prakriti Pariksha</h2>
-      <label>1. Sharira Akriti (Frame)</label><select class="pq"><option value="V">Thin, lean (Vata)</option><option value="P">Medium, muscular (Pitta)</option><option value="K">Broad, sturdy (Kapha)</option></select>
-      <label>2. Twak & Kesha (Skin & Hair)</label><select class="pq"><option value="V">Dry, rough (Vata)</option><option value="P">Warm, sensitive (Pitta)</option><option value="K">Smooth, oily (Kapha)</option></select>
-      <label>3. Agni (Appetite)</label><select class="pq"><option value="V">Irregular (Vata)</option><option value="P">Sharp, strong (Pitta)</option><option value="K">Slow, steady (Kapha)</option></select>
-      <label>4. Koshtha (Bowel)</label><select class="pq"><option value="V">Krura / Hard (Vata)</option><option value="P">Mridu / Loose (Pitta)</option><option value="K">Madhyama / Regular (Kapha)</option></select>
-      <label>5. Nidra (Sleep)</label><select class="pq"><option value="V">Light, interrupted (Vata)</option><option value="P">Moderate, sound (Pitta)</option><option value="K">Deep, heavy (Kapha)</option></select>
+      <h2>⚖️ Interactive Prakriti Pariksha</h2>
+      <label>1. Sharira Akriti (Body Frame)</label>
+      <select class="pq">
+        <option value="V">Thin, lean, prominent joints (Vata)</option>
+        <option value="P">Medium, muscular, proportionate (Pitta)</option>
+        <option value="K">Broad, heavy, sturdy frame (Kapha)</option>
+      </select>
+
+      <label>2. Twak & Kesha (Skin & Hair)</label>
+      <select class="pq">
+        <option value="V">Dry, rough skin; frizzy/dry hair (Vata)</option>
+        <option value="P">Warm, sensitive skin; early graying/thinning (Pitta)</option>
+        <option value="K">Smooth, oily skin; thick dark hair (Kapha)</option>
+      </select>
+
+      <label>3. Kshudha & Agni (Appetite)</label>
+      <select class="pq">
+        <option value="V">Irregular appetite, gas/bloating tendency (Vata)</option>
+        <option value="P">Sharp, strong appetite; cannot skip meals (Pitta)</option>
+        <option value="K">Slow, steady appetite (Kapha)</option>
+      </select>
+
+      <label>4. Koshtha (Bowel Habit)</label>
+      <select class="pq">
+        <option value="V">Krura Koshtha — hard, dry stools (Vata)</option>
+        <option value="P">Mridu Koshtha — soft, loose stools (Pitta)</option>
+        <option value="K">Madhyama Koshtha — regular, formed stools (Kapha)</option>
+      </select>
+
+      <label>5. Nidra & Manas (Sleep & Temperament)</label>
+      <select class="pq">
+        <option value="V">Light sleep; quick, anxious under stress (Vata)</option>
+        <option value="P">Moderate sleep; decisive, irritable under stress (Pitta)</option>
+        <option value="K">Deep, heavy sleep; calm, steady (Kapha)</option>
+      </select>
+
       <button class="btn" onclick="calcPrak()">Calculate & Apply Prakriti</button>
-      <div id="prakOut" style="margin-top:12px;font-weight:600;color:#1b4332"></div>
+
+      <div id="prakBox" style="display:none;margin-top:14px">
+        <div class="badge" id="prakBadge">Dominant Prakriti: --</div>
+        <div class="dosha-bars">
+          <div class="bar-row">
+            <div class="bar-label"><span>Vata</span><span id="vPct">0%</span></div>
+            <div class="bar-track"><div id="vBar" class="bar-fill vata-fill" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Pitta</span><span id="pPct">0%</span></div>
+            <div class="bar-track"><div id="pBar" class="bar-fill pitta-fill" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Kapha</span><span id="kPct">0%</span></div>
+            <div class="bar-track"><div id="kBar" class="bar-fill kapha-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- TAB 3: ADMIN REGISTRY -->
   <div id="s-admin" class="sec">
     <div class="card" id="lockBox">
       <h2>🔒 Admin Clinical Registry</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Enter Admin PIN to view cloud-synced patient records submitted across devices.</p>
       <input type="password" id="pinIn" placeholder="Admin PIN (Default: 1008)">
       <button class="btn" onclick="unlock()">Unlock Records</button>
     </div>
@@ -105,117 +329,207 @@ textarea{min-height:70px}
   </div>
 </div>
 
+<!-- SETTINGS MODAL -->
 <div id="cfgModal" class="modal">
   <div class="mbox">
     <h2 style="color:#1b4332;font-size:1rem">⚙️ Database & Admin Settings</h2>
     <label>Supabase URL</label><input id="cUrl">
     <label>Supabase Publishable Key</label><input id="cKey">
     <label>Admin PIN</label><input id="cPin">
-    <div class="row"><button class="btn btn-alt" onclick="closeCfg()">Close</button><button class="btn" onclick="saveCfg()">Save</button></div>
+    <div class="row">
+      <button class="btn btn-alt" onclick="closeCfg()">Close</button>
+      <button class="btn" onclick="saveCfg()">Save</button>
+    </div>
   </div>
 </div>
 
 <script>
-const DEF={
-  u:"https://qtqfuttrmoocvjmqilyw.supabase.co",
-  k:"sb_publishable_rLvMER2fI2ZOXkhJ2qHIIw_cIB_j0mO",
-  p:"1008"
+const DEF = {
+  u: "https://qtqfuttrmoocvjmqilyw.supabase.co",
+  k: "sb_publishable_rLvMER2fI2ZOXkhJ2qHIIw_cIB_j0mO",
+  p: "1008"
 };
-const cfg=()=>({
-  u:(localStorage.getItem("au")||DEF.u).replace(/\/rest\/v1\/?$/,""),
-  k:localStorage.getItem("ak")||DEF.k,
-  p:localStorage.getItem("ap")||DEF.p
+
+const cfg = () => ({
+  u: (localStorage.getItem("au") || DEF.u).replace(/\/rest\/v1\/?$/, ""),
+  k: localStorage.getItem("ak") || DEF.k,
+  p: localStorage.getItem("ap") || DEF.p
 });
-function go(id,b){
-  document.querySelectorAll(".sec").forEach(e=>e.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));
-  document.getElementById("s-"+id).classList.add("active");
+
+function go(id, b) {
+  document.querySelectorAll(".sec").forEach(e => e.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(e => e.classList.remove("active"));
+  document.getElementById("s-" + id).classList.add("active");
   b.classList.add("active");
 }
-function openCfg(){const c=cfg();cUrl.value=c.u;cKey.value=c.k;cPin.value=c.p;cfgModal.classList.add("open");}
-function closeCfg(){cfgModal.classList.remove("open");}
-function saveCfg(){
-  localStorage.setItem("au",cUrl.value.trim());
-  localStorage.setItem("ak",cKey.value.trim());
-  localStorage.setItem("ap",cPin.value.trim()||"1008");
-  closeCfg();alert("Saved!");
-}
-function calcPrak(){
-  let c={V:0,P:0,K:0};
-  document.querySelectorAll(".pq").forEach(s=>c[s.value]++);
-  let a=[["Vata",c.V*20],["Pitta",c.P*20],["Kapha",c.K*20]].sort((x,y)=>y[1]-x[1]);
-  let res=a[1][1]>=40?a[0][0]+"-"+a[1][0]:a[0][0]+" Predominant";
-  pPrak.value=res;
-  prakOut.innerText=`Result: ${res} (V:${c.V*20}% | P:${c.P*20}% | K:${c.K*20}%)`;
-}
-let lastRep="";
-async function runAI(){
-  const name=pName.value.trim(),comp=pComp.value.trim();
-  if(!name||!comp)return alert("Enter Patient Name and Chief Complaints.");
-  loader.style.display="block";resArea.style.display="none";saveMsg.innerText="";
-  const prompt=`You are AyurAI, an Ayurvedic Clinical Decision Support System for final-year BAMS scholars.
-Patient: ${name} (${pAge.value}), Prakriti: ${pPrak.value||"Unknown"}, Vikriti: ${pVik.value}, Agni: ${pAgni.value}, Ama: ${pAma.value}.
-Chief Complaints: ${comp}
-Concurrent Modern Meds: ${pMeds.value||"None"}
 
-Provide a concise, structured report with 5 headings:
-1. VYADHI VINISHCHAYA & SAMPRAPTI
-2. CHIKITSA SUTRA & SHAMAN AUSHADHI (with dose, Anupana, Kala)
-3. SHODHANA / PANCHAKARMA CONSIDERATION
-4. PATHYA & APATHYA
-5. HERB-DRUG INTERACTION & RED-FLAG SAFETY AUDIT`;
+function openCfg() {
+  const c = cfg();
+  cUrl.value = c.u;
+  cKey.value = c.k;
+  cPin.value = c.p;
+  cfgModal.classList.add("open");
+}
 
-  try{
-    const r=await fetch("/.netlify/functions/cdss",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({prompt})
+function closeCfg() {
+  cfgModal.classList.remove("open");
+}
+
+function saveCfg() {
+  localStorage.setItem("au", cUrl.value.trim());
+  localStorage.setItem("ak", cKey.value.trim());
+  localStorage.setItem("ap", cPin.value.trim() || "1008");
+  closeCfg();
+  alert("Configuration saved!");
+}
+
+function calcPrak() {
+  let c = { V: 0, P: 0, K: 0 };
+  document.querySelectorAll(".pq").forEach(s => c[s.value]++);
+  const v = c.V * 20, p = c.P * 20, k = c.K * 20;
+  const sorted = [["Vata", v], ["Pitta", p], ["Kapha", k]].sort((a, b) => b[1] - a[1]);
+  const res = sorted[1][1] >= 40 ? `${sorted[0][0]}-${sorted[1][0]}` : `${sorted[0][0]} Predominant`;
+
+  pPrak.value = res;
+  prakBox.style.display = "block";
+  prakBadge.innerText = `Computed Prakriti: ${res}`;
+  vPct.innerText = v + "%"; pBar.style.width = p + "%";
+  pPct.innerText = p + "%"; vBar.style.width = v + "%";
+  kPct.innerText = k + "%"; kBar.style.width = k + "%";
+}
+
+let lastRep = "";
+
+async function runAI() {
+  const name = pName.value.trim();
+  const comp = pComp.value.trim();
+  if (!name || !comp) return alert("Please enter Patient Name and Chief Complaints.");
+
+  genBtn.disabled = true;
+  loader.style.display = "block";
+  resArea.style.display = "none";
+  saveMsg.innerText = "";
+
+  const prompt = `You are AyurAI, an expert Ayurvedic Clinical Decision Support System (CDSS) designed for final-year BAMS scholars.
+Analyze this patient case and produce a structured clinical report:
+- Patient: ${name} (${pAge.value || "Age/Gender not specified"})
+- Prakriti: ${pPrak.value || "Not assessed"}
+- Vikriti: ${pVik.value}
+- Agni: ${pAgni.value}
+- Ama Status: ${pAma.value}
+- Chief Complaints (Lakshana): ${comp}
+- Concurrent Modern Medications: ${pMeds.value || "None"}
+
+Format clearly with these 5 sections:
+1. VYADHI VINISHCHAYA & SAMPRAPTI (Probable Ayurvedic Diagnosis & Pathogenesis: Dosha, Dushya, Srotas)
+2. CHIKITSA SUTRA & SHAMAN AUSHADHI (Classical formulations with adult dosage, Anupana, and Kala)
+3. SHODHANA / PANCHAKARMA CONSIDERATION (If indicated based on Bala and Ama)
+4. PATHYA & APATHYA (Ahara and Vihara regimen)
+5. HERB-DRUG INTERACTION & RED-FLAG SAFETY AUDIT (Interactions with [${pMeds.value || "None"}] + emergency referral signs)`;
+
+  try {
+    const r = await fetch("/.netlify/functions/cdss", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
     });
-    const d=await r.json();
-    if(!r.ok)throw new Error(d.error||"Server error");
-    lastRep=d.reply;
-    out.innerHTML=lastRep.replace(/\*\*(.*?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
-    resArea.style.display="block";saveBtn.disabled=false;
-  }catch(e){
-    alert("Error: "+e.message);
-  }finally{
-    loader.style.display="none";
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Server error");
+
+    lastRep = d.reply;
+    out.innerHTML = lastRep
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br>");
+    resArea.style.display = "block";
+    saveBtn.disabled = false;
+  } catch (e) {
+    alert("Error: " + e.message);
+  } finally {
+    genBtn.disabled = false;
+    loader.style.display = "none";
   }
 }
-async function saveCase(){
-  const c=cfg();saveMsg.innerText="Saving...";
-  try{
-    const r=await fetch(c.u+"/rest/v1/patient_cases",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","apikey":c.k,"Authorization":"Bearer "+c.k,"Prefer":"return=minimal"},
-      body:JSON.stringify({
-        patient_name:pName.value.trim(),age_gender:pAge.value.trim(),prakriti:pPrak.value.trim(),
-        vikriti:pVik.value,chief_complaints:pComp.value.trim(),modern_meds:pMeds.value.trim(),
-        ai_cdss_report:lastRep,student_name:pStu.value.trim()||"BAMS Scholar"
+
+async function saveCase() {
+  const c = cfg();
+  saveMsg.style.color = "#1b4332";
+  saveMsg.innerText = "Saving record to cloud...";
+
+  try {
+    const r = await fetch(`${c.u}/rest/v1/patient_cases`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": c.k,
+        "Authorization": `Bearer ${c.k}`,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        patient_name: pName.value.trim(),
+        age_gender: pAge.value.trim(),
+        prakriti: pPrak.value.trim(),
+        vikriti: pVik.value,
+        chief_complaints: pComp.value.trim(),
+        modern_meds: pMeds.value.trim(),
+        ai_cdss_report: lastRep,
+        student_name: pStu.value.trim() || "BAMS Scholar"
       })
     });
-    if(!r.ok)throw new Error(await r.text());
-    saveMsg.style.color="#15803d";saveMsg.innerText="✅ Saved to Admin Database!";saveBtn.disabled=true;
-  }catch(e){
-    saveMsg.style.color="#b91c1c";saveMsg.innerText="❌ "+e.message;
+    if (!r.ok) throw new Error(await r.text());
+
+    saveMsg.style.color = "#15803d";
+    saveMsg.innerText = "✅ Case saved! Only Admin can view the full registry.";
+    saveBtn.disabled = true;
+  } catch (e) {
+    saveMsg.style.color = "#b91c1c";
+    saveMsg.innerText = "❌ Save failed: " + e.message;
   }
 }
-function unlock(){
-  if(pinIn.value.trim()===cfg().p){lockBox.style.display="none";admBox.style.display="block";loadCases();}
-  else alert("Wrong PIN");
+
+function unlock() {
+  if (pinIn.value.trim() === cfg().p) {
+    lockBox.style.display = "none";
+    admBox.style.display = "block";
+    loadCases();
+  } else {
+    alert("Incorrect Admin PIN!");
+  }
 }
-async function loadCases(){
-  const c=cfg();caseList.innerHTML="Loading...";
-  try{
-    const r=await fetch(c.u+"/rest/v1/patient_cases?select=*&order=created_at.desc",{
-      headers:{"apikey":c.k,"Authorization":"Bearer "+c.k}
+
+async function loadCases() {
+  const c = cfg();
+  caseList.innerHTML = "Fetching records from Supabase...";
+  try {
+    const r = await fetch(`${c.u}/rest/v1/patient_cases?select=*&order=created_at.desc`, {
+      headers: {
+        "apikey": c.k,
+        "Authorization": `Bearer ${c.k}`
+      }
     });
-    const rows=await r.json();
-    if(!r.ok)throw new Error(rows.message||"Fetch failed");
-    caseList.innerHTML=rows.length?rows.map(x=>`<div class="case"><b>${x.patient_name}</b> (${x.age_gender||""})<br><small>${x.prakriti||"-"} | ${x.vikriti||"-"} | By: ${x.student_name||"-"}</small><p style="margin:6px 0;font-size:.85rem">${x.chief_complaints}</p><details><summary style="color:#1b4332;font-weight:600;font-size:.82rem">View AI Report</summary><div class="report" style="font-size:.8rem">${(x.ai_cdss_report||"").replace(/\n/g,"<br>")}</div></details></div>`).join(""):"No cases yet.";
-  }catch(e){caseList.innerHTML="Error: "+e.message;}
+    const rows = await r.json();
+    if (!r.ok) throw new Error(rows.message || "Fetch failed");
+
+    caseList.innerHTML = rows.length
+      ? rows.map(x => `
+          <div class="case">
+            <strong>${x.patient_name}</strong> (${x.age_gender || "N/A"})<br>
+            <small style="color:#6b7280">${x.prakriti || "-"} | ${x.vikriti || "-"} | By: ${x.student_name || "-"} • ${new Date(x.created_at).toLocaleString()}</small>
+            <p style="margin:6px 0;font-size:0.85rem"><strong>Complaints:</strong> ${x.chief_complaints}</p>
+            <details>
+              <summary style="cursor:pointer;color:#1b4332;font-weight:600;font-size:0.82rem">View Full AI CDSS Report</summary>
+              <div class="report" style="font-size:0.8rem">${(x.ai_cdss_report || "").replace(/\n/g, "<br>")}</div>
+            </details>
+          </div>
+        `).join("")
+      : "<p>No patient cases submitted yet.</p>";
+  } catch (e) {
+    caseList.innerHTML = `<p style="color:#b91c1c">Error: ${e.message}</p>`;
+  }
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>
