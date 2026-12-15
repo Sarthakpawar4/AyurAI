@@ -1,0 +1,16 @@
+{
+  "name": "AyurAI — Clinical Decision Support",
+  "short_name": "AyurAI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#1b4332",
+  "description": "AI-Driven Clinical Decision Support and Digital Ayurveda App",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2966/2966327.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
